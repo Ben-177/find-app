@@ -20,7 +20,7 @@ export default function App() {
         <Route path="/search" element={<Bientot titre="Recherche" />} />
         <Route path="/favorites" element={<Bientot titre="Favoris" />} />
         <Route path="/messages" element={<Bientot titre="Messages" />} />
-        <Route path="/profilr" element={<Bientot titre="Profil" />} />
+        <Route path="/profile" element={<Bientot titre="Profil" />} />
        </Route>
     </Routes>
   )
