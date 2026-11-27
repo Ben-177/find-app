@@ -1,4 +1,8 @@
 import Splash from "./Pages/Splash"
+import AppLayout from "./components/AppLayout"
+import Bientot from "./Pages/Bientot"
+import Home from "./Pages/Home"
+import Register from "./Pages/Register"
 import { Route, Routes } from "react-router-dom"
 import Onboarding from "./Pages/Onboarding"
 import Login from "./Pages/Login"
@@ -10,13 +14,14 @@ export default function App() {
       <Route path="/" element={<Splash />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route element={<AppLayout />}>
+        <Route path="/home" element={<Home />} />
+        <Route path="/search" element={<Bientot titre="Recherche" />} />
+        <Route path="/favorites" element={<Bientot titre="Favoris" />} />
+        <Route path="/messages" element={<Bientot titre="Messages" />} />
+        <Route path="/profilr" element={<Bientot titre="Profil" />} />
+       </Route>
     </Routes>
   )
-
-  //   <div className="flex min-h-screen items-center justify-center bg-navy">
-  //     <h1 className="text-4xl font-bold text-white">
-  //       FIND <span className="text-brand">.</span>
-  //     </h1>
-  //   </div>
-  // )
 }

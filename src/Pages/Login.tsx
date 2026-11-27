@@ -24,7 +24,7 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-canvas px-6 pt-24">
         <h1 className="text-center text-3xl font-bold text-navy">Connexion</h1>
-        <p className="mb-12 mt-6 text-center text-xl font-semibold text-slate-500">Bienvenue sur FIND</p>
+        <p className="mb-12 mt-6 text-center text-xl font-semibold text-slate-500">Bienvenu sur FIND</p>
       
         <form onSubmit={envoyer} noValidate>
              <input className={`${champ} mb-4`} type="email" placeholder="Email" aria-label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
