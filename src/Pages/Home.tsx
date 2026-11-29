@@ -2,6 +2,7 @@ import { Heart, Search, Star } from "lucide-react"
 import { Link } from 'react-router-dom'
 import { categories } from "../Categories"
 import { lieux } from '../data'
+import { Icon } from '@iconify/react'
 
 const prenom = 'Ben'
 
@@ -36,10 +37,10 @@ export default function Home() {
             <section className="px-5 pt-6">
                 <h2 className="mb-5 text-xl font-bold text-navy">Catégories</h2>
                 <div className="grid grid-cols-4 gap-x-2 gap-y-5">
-                    {categories.map(({nom, Icone, fond, couleur}) =>(
+                    {categories.map(({nom, icone}) =>(
                         <button key={nom} className="flex flex-col items-center gap-2 text-xs font-bold text-navy">
-                            <span className={`flex h-16 w-16 items-center judtify-center rounded-2xl ${fond}`}>
-                                <Icone size={30} className={couleur} />
+                            <span className={`flex h-16 w-16 items-center judtify-center rounded-2xl bg-slate-200/70`}>
+                                <Icon icon={icone} width={50} height={50} />
                             </span>
                             {nom}
                         </button>
