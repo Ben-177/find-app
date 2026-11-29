@@ -6,6 +6,7 @@ import Register from "./Pages/Register"
 import { Route, Routes } from "react-router-dom"
 import Onboarding from "./Pages/Onboarding"
 import Login from "./Pages/Login"
+import SearchPage from "./Pages/SearchPage"
 
 export default function App() {
 
@@ -17,7 +18,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
       <Route element={<AppLayout />}>
         <Route path="/home" element={<Home />} />
-        <Route path="/search" element={<Bientot titre="Recherche" />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/favorites" element={<Bientot titre="Favoris" />} />
         <Route path="/messages" element={<Bientot titre="Messages" />} />
         <Route path="/profile" element={<Bientot titre="Profil" />} />
