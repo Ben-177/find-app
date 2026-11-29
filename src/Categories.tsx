@@ -1,11 +1,9 @@
 
-export type Categorie = { nom: string; icone: string }
-
-export const categories: Categorie[] = [
-    { nom: 'Hôtel', icone: 'fxemoji:hotel'},
+export const categories = [
+    { nom: 'Hôtels', icone: 'fxemoji:hotel'},
     { nom: 'Supermarché', icone: 'fluent-emoji-flat:shopping-cart'},
-    { nom: 'Boutique', icone: 'emojione:department-store'},
-    { nom: 'Restaurant', icone: 'fluent-emoji-flat:fork-and-knife-with-plate'},
+    { nom: 'Boutiques', icone: 'emojione:department-store'},
+    { nom: 'Restaurants', icone: 'fluent-emoji-flat:fork-and-knife-with-plate'},
     { nom: 'Transport', icone: 'ic:twotone-commute'},
     { nom: 'Tech', icone: 'flat-color-icons:two-smartphones'},
     { nom: 'Santé', icone: 'fluent-emoji-flat:stethoscope'},
@@ -14,4 +12,6 @@ export const categories: Categorie[] = [
     { nom: 'Voyage', icone: 'noto:airplane'},
     { nom: 'Tourisme', icone: 'arcticons:kerala-tourism'},
     { nom: 'Véhicule', icone: 'famicons:car-sport-sharp'},
-]
+] as const 
+
+export type NomCategorie = (typeof categories)[number]['nom']

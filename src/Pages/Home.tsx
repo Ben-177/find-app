@@ -38,12 +38,12 @@ export default function Home() {
                 <h2 className="mb-5 text-xl font-bold text-navy">Catégories</h2>
                 <div className="grid grid-cols-4 gap-x-2 gap-y-5">
                     {categories.map(({nom, icone}) =>(
-                        <button key={nom} className="flex flex-col items-center gap-2 text-xs font-bold text-navy">
+                        <Link key={nom} to={`/search?cat=${encodeURIComponent(nom)}`} className="flex flex-col items-center gap-2 text-xs font-bold text-navy">
                             <span className={`flex h-16 w-16 items-center judtify-center rounded-2xl bg-slate-200/70`}>
                                 <Icon icon={icone} width={50} height={50} />
                             </span>
                             {nom}
-                        </button>
+                        </Link>
                     ))}
                 </div>
             </section>
