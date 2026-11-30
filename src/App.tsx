@@ -7,6 +7,7 @@ import { Route, Routes } from "react-router-dom"
 import Onboarding from "./Pages/Onboarding"
 import Login from "./Pages/Login"
 import SearchPage from "./Pages/SearchPage"
+import PlaceDetail from "./Pages/PlaceDetail"
 
 export default function App() {
 
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/" element={<Splash />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/place/:id" element={<PlaceDetail />} />
       <Route path="/register" element={<Register />} />
       <Route element={<AppLayout />}>
         <Route path="/home" element={<Home />} />
