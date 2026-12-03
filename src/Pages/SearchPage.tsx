@@ -95,7 +95,7 @@ export default function SearchPage() {
                             {categories.map(({nom, icone}) => (
                                 <button key={nom} onClick={() => choisir(nom)} className="flex felx-col items-center gap-2 text-xs font-bold text-navy">
                                     <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-200/70">
-                                        <Icon icon={icone} width={50} height={50} />
+                                        <Icon icon={icone} width={40} height={40} />
                                     </span>
                                     {nom}
                                 </button>
