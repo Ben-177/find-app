@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { ChevronLeft, Globe, Heart,MapPin, MessageCircle, Navigation, Phone, Star } from "lucide-react";
 import { useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -67,7 +68,10 @@ export default function PlaceDetail() {
                     <ChevronLeft />
                 </button>
                 <button onClick={() => setFavori(!favori)} aria-label={favori ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={favori} className="absolute right-4 top-6 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-navy transition hover:bg-white/90">
-                    <Heart className={favori ? 'fill-red-500 text-red-500' : ''} />
+                    <motion.span key={String(favori)} className="flex" initial={{ scale: 0.4}} animate={{ scale: 1}} transition={{ type: 'spring', stiffness: 500, damping: 12}}>
+                        <Heart className={favori ? 'fill-red-500 text-red-500' : ''} />
+                    </motion.span>
+                    
                 </button>
                 {images.length > 1 && (
                     <span className="absolute bottom-10 right-4 rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white">

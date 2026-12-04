@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { entree } from './animations'
 import Splash from "./Pages/Splash"
 import AppLayout from "./components/AppLayout"
 import Bientot from "./Pages/Bientot"
@@ -9,15 +12,17 @@ import Login from "./Pages/Login"
 import SearchPage from "./Pages/SearchPage"
 import PlaceDetail from "./Pages/PlaceDetail"
 
+const Page = ({ children }: { children: ReactNode }) => <motion.div {...entree}>{children}</motion.div>
+
 export default function App() {
 
   return (
     <Routes>
       <Route path="/" element={<Splash />} />
-      <Route path="/onboarding" element={<Onboarding />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/place/:id" element={<PlaceDetail />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/onboarding" element={<Page><Onboarding /></Page>} />
+      <Route path="/login" element={<Page><Login /></Page>} />
+      <Route path="/place/:id" element={<Page><PlaceDetail /></Page>} />
+      <Route path="/register" element={<Page><Register /></Page>} />
       <Route element={<AppLayout />}>
         <Route path="/home" element={<Home />} />
         <Route path="/search" element={<SearchPage />} />

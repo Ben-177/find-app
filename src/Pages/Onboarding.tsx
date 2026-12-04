@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 
@@ -15,11 +16,16 @@ export default function Onboarding() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas px-6 pb-10 pt-10">
-      <div className="flex h-[45vh] items-center justify-center">
-        <img src={slide.img} alt="" className="max-h-full w-full object-contain" />
-      </div>
-      <h1 className="mt-4 text-center text-2xl font-bold text-navy">{slide.titre}</h1>
-      <p className="mx-auto mt-6 max-w-xs text-center text-lg font-semibold leading-snug text-navy">{slide.texte}</p>
+      <AnimatePresence mode="wait">
+        <motion.div key={i} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0}} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.3 }} >
+          <div className="flex h-[45vh] items-center justify-center">
+            <motion.img src={slide.img} alt="" className="max-h-full w-full object-contain" animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} />
+          </div>
+          <h1 className="mt-4 text-center text-2xl font-bold text-navy">{slide.titre}</h1>
+          <p className="mx-auto mt-6 max-w-xs text-center text-lg font-semibold leading-snug text-navy">{slide.texte}</p>
+        </motion.div>
+      </AnimatePresence>
+      
       <div className="mt-6 flex justify-end">
         <button
           onClick={() => (dernier ? navigate('/login') : setI(i + 1))}
